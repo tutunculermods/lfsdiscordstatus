@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFS Rich Presence</title>
+<meta name="description" content="Discord Rich Presence for Live for Speed: track, car, server, lap and position - with a Join button.">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root { --bg:#0e1116; --card:#171b22; --text:#e9edf2; --muted:#9aa4b2; --accent:#5865f2; --gold:#ffc107; --border:#262c36; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f3f5f8; --card:#fff; --text:#131820; --muted:#5b6573; --border:#dde2e8; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
+  header { padding:20px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; }
+  .brand img { width:32px; height:32px; }
+  select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font:inherit; }
+  .flag { height:10px; background:repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0/10px 10px; opacity:.6; }
+  .hero { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; padding:56px 0 40px; }
+  h1 { font-size:44px; line-height:1.1; margin:0 0 16px; }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 28px; }
+  .btn { display:inline-block; padding:14px 22px; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; }
+  .btn:hover { filter:brightness(1.1); }
+  .small { color:var(--muted); font-size:13px; margin-top:10px; }
+  .presence { background:#232428; color:#dbdee1; border-radius:12px; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,.35); font-size:14px; }
+  .presence .head { font-size:12px; font-weight:700; text-transform:uppercase; color:#b5bac1; margin-bottom:10px; }
+  .presence .row { display:flex; gap:14px; }
+  .imgs { position:relative; width:88px; height:88px; flex:none; }
+  .imgs .big { width:88px; height:88px; border-radius:8px; }
+  .imgs .sm { position:absolute; right:-6px; bottom:-6px; width:30px; height:30px; border-radius:50%; border:3px solid #232428; }
+  .presence b { color:#f2f3f5; display:block; }
+  .presence .btns { display:grid; gap:8px; margin-top:12px; }
+  .presence .btns span { display:block; text-align:center; padding:7px; border-radius:4px; background:#4e5058; color:#fff; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:8px 0 56px; }
+  .f { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .f h3 { margin:0 0 6px; font-size:16px; }
+  .f p { margin:0; color:var(--muted); font-size:14px; }
+  h2 { font-size:26px; margin:0 0 16px; }
+  ol.setup { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 20px 20px 40px; margin:0 0 56px; }
+  ol.setup li { margin:6px 0; }
+  code { background:rgba(127,127,127,.15); padding:1px 6px; border-radius:4px; }
+  footer { color:var(--muted); font-size:13px; padding:24px 0 40px; border-top:1px solid var(--border); }
+  footer a { color:var(--gold); }
+  @media (max-width: 760px) { .hero { grid-template-columns:1fr; padding-top:28px; } .grid { grid-template-columns:1fr; } h1 { font-size:34px; } }
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="assets/icon.png" alt=""> LFS Rich Presence</div>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="tr">Türkçe</option><option value="pt">Português (BR)</option><option value="es">Español</option>
+    </select>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 data-i18n="h1">Show your Live for Speed races on Discord</h1>
+      <p class="lead" data-i18n="lead">Track, car, server, lap and position - and a one-click Join button for your friends.</p>
+      <a class="btn" id="dl" href="#" data-i18n="download">Download for Windows</a>
+      <p class="small" data-i18n="free">Free · portable · single file · no installation</p>
+    </div>
+    <div class="presence" aria-hidden="true">
+      <div class="head" data-i18n="playing">Playing a game</div>
+      <div class="row">
+        <div class="imgs"><img class="big" src="assets/tracks/as.png" alt=""><img class="sm" src="assets/cars/fxr.png" alt=""></div>
+        <div><b>Live for Speed</b><span data-i18n="demo1">Turkish Drift Server · 12 players</span><br><span data-i18n="demo2">Racing · FXR · Lap 3/10 · P2/12</span><br><span>12:48</span></div>
+      </div>
+      <div class="btns"><span data-i18n="join">Join server</span><span data-i18n="get">Get Live for Speed</span></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="f"><h3 data-i18n="f1t">Join button</h3><p data-i18n="f1">Friends click "Join server" on your profile and LFS opens on the same server. Hidden in singleplayer.</p></div>
+    <div class="f"><h3 data-i18n="f2t">Everything at a glance</h3><p data-i18n="f2">Track and layout image, car (incl. mods), lap, position, best lap, spectating, lobby, replays.</p></div>
+    <div class="f"><h3 data-i18n="f3t">Zero FPS impact</h3><p data-i18n="f3">A tiny background app that only listens to InSim events. No polling of game memory.</p></div>
+    <div class="f"><h3 data-i18n="f4t">4 languages</h3><p data-i18n="f4">English, Türkçe, Português (BR) and Español - chosen automatically from Windows.</p></div>
+    <div class="f"><h3 data-i18n="f5t">Always up to date</h3><p data-i18n="f5">The app updates itself, and new tracks and cars arrive live without any update.</p></div>
+    <div class="f"><h3 data-i18n="f6t">Privacy</h3><p data-i18n="f6">Hide the server name, car, lap info or your whole status with one click.</p></div>
+  </section>
+
+  <h2 data-i18n="setupT">Setup</h2>
+  <ol class="setup">
+    <li data-i18n="s1">Download and run LFSRichPresence.exe (it lives in the system tray).</li>
+    <li data-i18n="s2">Right-click the tray icon → "Start together with LFS". This adds /insim and /exec to LFS autoexec.</li>
+    <li data-i18n="s3">Start Live for Speed. That's it - your Discord status updates automatically.</li>
+  </ol>
+
+  <footer>LFS Rich Presence · <a id="gh" href="#">GitHub</a> · <span data-i18n="disclaimer">Not affiliated with Live for Speed or Discord.</span></footer>
+</div>
+<script>
+(function () {
+  var T = {
+    en: {},
+    tr: { h1:"Live for Speed yarışlarını Discord'da göster", lead:"Pist, araç, sunucu, tur ve sıralama - ve arkadaşların için tek tıkla Sunucuya Katıl butonu.",
+          download:"Windows için indir", free:"Ücretsiz · taşınabilir · tek dosya · kurulum yok", playing:"Bir oyun oynuyor",
+          demo1:"Turkish Drift Server · 12 oyuncu", demo2:"Yarışıyor · FXR · Tur 3/10 · P2/12", join:"Sunucuya Katıl", get:"Live for Speed'i İndir",
+          f1t:"Katıl butonu", f1:"Arkadaşların profilindeki \"Sunucuya Katıl\"a tıklar, LFS aynı sunucuda açılır. Tek oyunculuda gizlenir.",
+          f2t:"Her şey bir bakışta", f2:"Pist ve düzen görseli, araç (modlar dahil), tur, sıralama, en iyi tur, izleyici, lobi, tekrarlar.",
+          f3t:"FPS'e sıfır etki", f3:"Sadece InSim olaylarını dinleyen minik bir arka plan uygulaması. Oyun belleği taranmaz.",
+          f4t:"4 dil", f4:"English, Türkçe, Português (BR) ve Español - Windows dilinden otomatik seçilir.",
+          f5t:"Hep güncel", f5:"Uygulama kendini günceller; yeni pistler ve araçlar güncelleme gerekmeden canlı gelir.",
+          f6t:"Gizlilik", f6:"Sunucu adını, aracı, tur bilgisini veya tüm durumunu tek tıkla gizle.",
+          setupT:"Kurulum", s1:"LFSRichPresence.exe'yi indir ve çalıştır (sistem tepsisinde durur).",
+          s2:"Tepsi simgesine sağ tıkla → \"LFS ile birlikte başlat\". Bu, LFS autoexec'e /insim ve /exec ekler.",
+          s3:"Live for Speed'i başlat. Bu kadar - Discord durumun otomatik güncellenir.", disclaimer:"Live for Speed veya Discord ile bağlantılı değildir." },
+    pt: { h1:"Mostre suas corridas do Live for Speed no Discord", lead:"Pista, carro, servidor, volta e posição - e um botão Entrar para seus amigos.",
+          download:"Baixar para Windows", free:"Grátis · portátil · arquivo único · sem instalação", playing:"Jogando",
+          demo1:"Turkish Drift Server · 12 jogadores", demo2:"Correndo · FXR · Volta 3/10 · P2/12", join:"Entrar no servidor", get:"Baixar Live for Speed",
+          f1t:"Botão Entrar", f1:"Seus amigos clicam em \"Entrar no servidor\" no seu perfil e o LFS abre no mesmo servidor. Oculto no modo solo.",
+          f2t:"Tudo num relance", f2:"Imagem da pista e layout, carro (inclusive mods), volta, posição, melhor volta, espectador, lobby, replays.",
+          f3t:"Zero impacto no FPS", f3:"Um app minúsculo em segundo plano que só escuta eventos InSim.",
+          f4t:"4 idiomas", f4:"English, Türkçe, Português (BR) e Español - escolhido automaticamente pelo Windows.",
+          f5t:"Sempre atualizado", f5:"O app se atualiza sozinho, e novas pistas e carros chegam ao vivo sem atualização.",
+          f6t:"Privacidade", f6:"Oculte o nome do servidor, carro, voltas ou todo o status com um clique.",
+          setupT:"Instalação", s1:"Baixe e execute o LFSRichPresence.exe (ele fica na bandeja do sistema).",
+          s2:"Clique com o botão direito no ícone → \"Iniciar junto com o LFS\". Isso adiciona /insim e /exec ao autoexec do LFS.",
+          s3:"Abra o Live for Speed. Pronto - seu status no Discord atualiza sozinho.", disclaimer:"Sem vínculo com Live for Speed ou Discord." },
+    es: { h1:"Muestra tus carreras de Live for Speed en Discord", lead:"Pista, coche, servidor, vuelta y posición - y un botón Unirse para tus amigos.",
+          download:"Descargar para Windows", free:"Gratis · portable · un solo archivo · sin instalación", playing:"Jugando",
+          demo1:"Turkish Drift Server · 12 jugadores", demo2:"Compitiendo · FXR · Vuelta 3/10 · P2/12", join:"Unirse al servidor", get:"Descargar Live for Speed",
+          f1t:"Botón Unirse", f1:"Tus amigos pulsan \"Unirse al servidor\" en tu perfil y LFS se abre en el mismo servidor. Oculto en un jugador.",
+          f2t:"Todo de un vistazo", f2:"Imagen de pista y trazado, coche (incluidos mods), vuelta, posición, mejor vuelta, espectador, lobby, repeticiones.",
+          f3t:"Cero impacto en FPS", f3:"Una app diminuta en segundo plano que solo escucha eventos InSim.",
+          f4t:"4 idiomas", f4:"English, Türkçe, Português (BR) y Español - elegido automáticamente según Windows.",
+          f5t:"Siempre al día", f5:"La app se actualiza sola, y las pistas y coches nuevos llegan en vivo sin actualizar.",
+          f6t:"Privacidad", f6:"Oculta el nombre del servidor, el coche, las vueltas o todo tu estado con un clic.",
+          setupT:"Instalación", s1:"Descarga y ejecuta LFSRichPresence.exe (vive en la bandeja del sistema).",
+          s2:"Clic derecho en el icono → \"Iniciar junto con LFS\". Esto añade /insim y /exec al autoexec de LFS.",
+          s3:"Inicia Live for Speed. Listo - tu estado de Discord se actualiza solo.", disclaimer:"Sin relación con Live for Speed ni Discord." }
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  nodes.forEach(function (el) { T.en[el.getAttribute("data-i18n")] = el.textContent; });
+
+  function apply(lang) {
+    var t = T[lang] || T.en;
+    document.documentElement.lang = lang;
+    nodes.forEach(function (el) { var k = el.getAttribute("data-i18n"); el.textContent = t[k] || T.en[k]; });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var nav = (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2).toLowerCase(); }).filter(function (l) { return T[l]; })[0];
+  var lang = saved && T[saved] ? saved : (nav || "en");
+  var sel = document.getElementById("lang");
+  sel.value = lang; apply(lang);
+  sel.addEventListener("change", function () { apply(sel.value); });
+
+  // Derive the GitHub repo from the Pages URL: https://OWNER.github.io/REPO/
+  var owner = location.hostname.split(".")[0];
+  var repo = location.pathname.split("/").filter(Boolean)[0] || "";
+  var gh = "https://github.com/" + owner + "/" + repo;
+  document.getElementById("gh").href = gh;
+  document.getElementById("dl").href = gh + "/releases/latest/download/LFSRichPresence.exe";
+})();
+</script>
+</body>
+</html>

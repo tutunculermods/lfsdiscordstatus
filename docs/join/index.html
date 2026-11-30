@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join LFS server</title>
+<link rel="icon" href="../assets/icon.png">
+<style>
+  :root { --bg:#0e1116; --card:#171b22; --text:#e9edf2; --muted:#9aa4b2; --accent:#5865f2; --accent2:#ffc107; --border:#262c36; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f3f5f8; --card:#fff; --text:#131820; --muted:#5b6573; --border:#dde2e8; } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+         background:var(--bg); color:var(--text); font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif; }
+  .card { width:100%; max-width:520px; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden;
+          box-shadow:0 10px 40px rgba(0,0,0,.25); }
+  .flag { height:14px; background:repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0/14px 14px; opacity:.85; }
+  .body { padding:28px 28px 24px; }
+  .label { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 6px; }
+  h1 { margin:0 0 20px; font-size:26px; line-height:1.25; word-break:break-word; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:14px 18px; border-radius:10px;
+         border:0; font:600 16px "Segoe UI",system-ui,sans-serif; cursor:pointer; text-decoration:none; }
+  .primary { background:var(--accent); color:#fff; }
+  .primary:hover { filter:brightness(1.1); }
+  .secondary { background:transparent; color:var(--text); border:1px solid var(--border); margin-top:10px; }
+  .secondary:hover { background:rgba(127,127,127,.08); }
+  .steps { margin:22px 0 0; padding:16px 18px; border-radius:10px; background:rgba(127,127,127,.08); color:var(--muted); font-size:14px; }
+  .steps b { color:var(--text); }
+  .steps ol { margin:8px 0 0; padding-left:20px; }
+  .foot { margin-top:18px; font-size:13px; color:var(--muted); text-align:center; }
+  .foot a { color:var(--accent2); }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#2e7d32; color:#fff; padding:10px 18px;
+           border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="flag"></div>
+  <div class="body">
+    <p class="label" data-i18n="server">Live for Speed server</p>
+    <h1 id="host">—</h1>
+    <a id="open" class="btn primary" href="#" data-i18n="open">Open in Live for Speed</a>
+    <button id="copy" class="btn secondary" type="button" data-i18n="copy">Copy server name</button>
+    <div class="steps">
+      <b data-i18n="manualTitle">Didn't open?</b>
+      <ol>
+        <li data-i18n="step1">Start Live for Speed and go to Multiplayer.</li>
+        <li data-i18n="step2">Search for the server name (use the copy button above).</li>
+        <li data-i18n="step3">Select it and press Join. Private servers need a password.</li>
+      </ol>
+    </div>
+    <p class="foot"><span data-i18n="noLfs">Don't have LFS yet?</span> <a href="https://www.lfs.net/" rel="noopener" data-i18n="get">Download it free</a></p>
+  </div>
+</main>
+<div id="toast" class="toast" data-i18n="copied">Copied!</div>
+<script>
+(function () {
+  var T = {
+    en: { server:"Live for Speed server", open:"Open in Live for Speed", copy:"Copy server name", manualTitle:"Didn't open?",
+          step1:"Start Live for Speed and go to Multiplayer.", step2:"Search for the server name (use the copy button above).",
+          step3:"Select it and press Join. Private servers need a password.", noLfs:"Don't have LFS yet?", get:"Download it free",
+          copied:"Copied!", title:"Join {0} – Live for Speed", missing:"No server given" },
+    tr: { server:"Live for Speed sunucusu", open:"Live for Speed'de aç", copy:"Sunucu adını kopyala", manualTitle:"Açılmadı mı?",
+          step1:"Live for Speed'i başlat ve Çok Oyunculu'ya gir.", step2:"Sunucu adını arat (yukarıdaki kopyala butonunu kullan).",
+          step3:"Sunucuyu seç ve Katıl'a bas. Özel sunucular şifre ister.", noLfs:"LFS'in yok mu?", get:"Ücretsiz indir",
+          copied:"Kopyalandı!", title:"{0} sunucusuna katıl – Live for Speed", missing:"Sunucu belirtilmemiş" },
+    pt: { server:"Servidor do Live for Speed", open:"Abrir no Live for Speed", copy:"Copiar nome do servidor", manualTitle:"Não abriu?",
+          step1:"Abra o Live for Speed e vá em Multiplayer.", step2:"Pesquise o nome do servidor (use o botão copiar acima).",
+          step3:"Selecione e clique em Entrar. Servidores privados pedem senha.", noLfs:"Ainda não tem o LFS?", get:"Baixe grátis",
+          copied:"Copiado!", title:"Entrar em {0} – Live for Speed", missing:"Nenhum servidor informado" },
+    es: { server:"Servidor de Live for Speed", open:"Abrir en Live for Speed", copy:"Copiar nombre del servidor", manualTitle:"¿No se abrió?",
+          step1:"Inicia Live for Speed y ve a Multijugador.", step2:"Busca el nombre del servidor (usa el botón copiar de arriba).",
+          step3:"Selecciónalo y pulsa Unirse. Los servidores privados piden contraseña.", noLfs:"¿Aún no tienes LFS?", get:"Descárgalo gratis",
+          copied:"¡Copiado!", title:"Unirse a {0} – Live for Speed", missing:"No se indicó servidor" }
+  };
+  // The page is shown in the *viewer's* own language.
+  var langs = (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+  var lang = langs.filter(function (l) { return T[l]; })[0] || "en";
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+
+  var host = (new URLSearchParams(location.search).get("h") || "").trim().slice(0, 64);
+  var hostEl = document.getElementById("host");
+  var open = document.getElementById("open");
+  if (!host) {
+    hostEl.textContent = t.missing;
+    open.style.display = "none";
+    document.getElementById("copy").style.display = "none";
+    return;
+  }
+  hostEl.textContent = host;
+  document.title = t.title.replace("{0}", host);
+  // j = the exact code LFS / lfs.net use (raw name bytes, already %-encoded); h = readable name.
+  var j = (new URLSearchParams(location.search).get("j") || "").trim();
+  if (!/^[A-Za-z0-9\-_.~%]{1,200}$/.test(j)) j = encodeURIComponent(host);
+  var link = "lfs://join=" + j;
+  open.href = link;
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var done = function () { var x = document.getElementById("toast"); x.classList.add("show"); setTimeout(function () { x.classList.remove("show"); }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(host).then(done, function () {});
+    else { var ta = document.createElement("textarea"); ta.value = host; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); }
+  });
+
+  // Try once automatically; if no app handles lfs:// the page simply stays with the manual steps.
+  setTimeout(function () { location.href = link; }, 400);
+})();
+</script>
+</body>
+</html>
